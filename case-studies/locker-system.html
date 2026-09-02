@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Locker &amp; Instrument Tracking System — Isaac Mitchell</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<nav>
+  <a href="../index.html">Home</a>
+  <a href="../index.html#case-studies">Case Studies</a>
+  <a href="../assets/Isaac Mitchell Resume.pdf">Resume</a>
+  <a href="mailto:isaacmitchellMN@outlook.com">Contact</a>
+</nav>
+
+<div class="wrap">
+  <span class="tag">Process Redesign · Self-Initiated</span>
+  <h1>Rebuilding the Instrument &amp; Locker Tracking System</h1>
+  <p class="subtitle">School music department · ~450 lockers, 150+ rental instruments, no budget, no macros, no third-party software allowed.</p>
+
+  <!-- TODO: swap in a real photo/screenshot of the workbook dashboard -->
+  <img class="hero" src="../assets/locker-system-placeholder.jpg" alt="Locker and instrument tracking dashboard">
+
+  <h2>The Problem</h2>
+  <p>Rental instruments and locker assignments were tracked across three disconnected spreadsheets plus paper checkout forms. An instrument's location lived in a field a human had to remember to update — and often didn't. When that happened, we lost track of where instruments were and who had them. Nobody assigned this to me; I noticed it as the department's student librarian/roadie and brought the problem to leadership myself.</p>
+
+  <h2>What I Did</h2>
+  <p>Instead of storing location as a field someone maintains by hand, I redesigned the system so location is calculated. Every checkout, check-in, or locker assignment is logged once as a single row in an append-only Log. The instrument and locker views then derive current status, holder, and location automatically from the most recent entry — nobody edits a location cell directly.</p>
+  <p>I set hard constraints going in, because the system had to outlive me and run in the hands of non-technical staff: Excel only, no macros (formulas and data validation only, so nothing fragile to repair after I'm gone), and single point of data entry.</p>
+  <p>Built iteratively against real department data — consolidated the fragmented source files (reconciling 109 overlapping instrument records into one master list), built the Log engine, added overdue tracking and a live dashboard, then handled real-world edge cases as they came up: multiple instruments per locker, per-item release, personal vs. rental instruments, a year-end reset that preserves history, and eventually extended the whole system to three locker rooms across two buildings.</p>
+
+  <h2>Outcome</h2>
+  <p>One self-maintaining Excel workbook covering ~450 lockers and 150+ instruments. Data is entered once; locations, occupancy, overdue flags, and the dashboard all update by formula. No macros, no third-party tools — built to be handed off and keep running without me.</p>
+
+  <!-- Optional: embed a PDF walkthrough or screenshot deck of the workbook here -->
+  <!--
+  <iframe class="embed-frame" src="../assets/locker-system-overview.pdf"></iframe>
+  -->
+  <a class="file-link" href="../assets/locker-system-overview.pdf">View full write-up (PDF) →</a>
+
+  <a class="back" href="../index.html">← Back to case studies</a>
+</div>
+
+<footer>Isaac Mitchell · isaacmitchellMN@outlook.com</footer>
+
+</body>
+</html>
