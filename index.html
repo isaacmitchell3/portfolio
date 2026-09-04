@@ -3,51 +3,113 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Isaac Mitchell — Portfolio</title>
+<title>Isaac Mitchell | Portfolio</title>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
 <nav>
   <a href="index.html">Home</a>
-  <a href="#case-studies">Case Studies</a>
-  <a href="assets/Isaac Mitchell Resume.pdf">Resume</a>
+  <a href="#portfolio">Portfolio</a>
+  <a href="resume.html">Resume</a>
+  <a href="https://www.linkedin.com/in/isaacmitchell1" target="_blank" rel="noopener">LinkedIn</a>
   <a href="mailto:isaacmitchellMN@outlook.com">Contact</a>
 </nav>
 
 <div class="wrap">
-  <h1>Isaac Mitchell</h1>
-  <p class="subtitle">Business Entrepreneurship + Computer Science, University of St. Thomas. Looking for an Operations role at a small, growing startup in Denver — the kind of place where I get to own a real function, not just "help out."</p>
+  <div class="hero">
+    <div class="hero-text">
+      <p class="eyebrow">Business Entrepreneurship &amp; Computer Science &middot; University of St. Thomas</p>
+      <h1>Isaac Mitchell</h1>
+      <div class="h1-underline"></div>
+      <p class="subtitle">Looking for an Operations role at a small, growing startup in Denver. The kind of place where I get to own a real function, not just "help out."</p>
+      <p>I like taking a broken or nonexistent process and rebuilding it so it actually works, whether that's a checkout system, a financial model, or how a team tracks its own hours. Below are a few examples.</p>
+    </div>
+    <div class="photo-frame">
+      <div class="photo-inner">
+        <img class="headshot" src="assets/isaac-headshot.jpg" alt="Isaac Mitchell">
+      </div>
+    </div>
+  </div>
 
-  <p>I like taking a broken or nonexistent process and rebuilding it so it actually works — whether that's a checkout system, a financial model, or how a team tracks its own hours. Below are a few examples.</p>
+  <h2 id="portfolio">Portfolio</h2>
 
-  <h2 id="case-studies">Case Studies</h2>
+  <div class="tab-bar" role="tablist">
+    <button class="tab-btn active" data-tab="case-studies" role="tab" aria-selected="true">Case Studies</button>
+    <button class="tab-btn" data-tab="built" role="tab" aria-selected="false">What I've Built</button>
+  </div>
+
+  <div class="tab-panel active" id="tab-case-studies">
   <div class="case-grid">
 
     <a class="case-card" href="case-studies/locker-system.html">
-      <h3>Rebuilding the Instrument &amp; Locker Tracking System</h3>
+      <img class="case-card-thumb" src="assets/locker-card-thumb.png" alt="">
+      <h3>Rebuilding the Instrument &amp; Locker Tracking System for the University of St. Thomas</h3>
       <p>Identified a broken process losing track of school equipment and redesigned it from scratch.</p>
     </a>
 
     <a class="case-card" href="case-studies/entr370-financial-model.html">
+      <img class="case-card-thumb" src="assets/entr370-card-thumb-photo.jpg" alt="">
       <h3>5-Year Financial Model, Cabin Property-Management Startup</h3>
       <p>Built a full three-statement model as founder/CEO for a group venture project.</p>
     </a>
 
-    <a class="case-card" href="case-studies/driveup-venture.html">
-      <h3>DriveUp — Drive-Up-Only Grocery Concept</h3>
-      <p>Solo venture: customer discovery, lean canvas, and pricing strategy from a real observation at Target.</p>
+    <a class="case-card" href="case-studies/landscaping-retaining-wall.html">
+      <img class="case-card-thumb" src="assets/landscaping-card-thumb.jpg" alt="">
+      <h3>Retaining Wall &amp; Paver Walkway: Quoting a Project for My Own Landscaping Business</h3>
+      <p>Ran the full client engagement for my own landscaping business: site visit, design options, estimate, and execution.</p>
     </a>
 
-    <a class="case-card" href="case-studies/mtb-crew.html">
-      <h3>Cuyuna Lakes MTB Crew — 40 Hours, One-Employee Nonprofit</h3>
-      <p>Self-managed engagement: trail video series and sponsorship research for a lean org.</p>
+    <a class="case-card" href="case-studies/house-flip.html">
+      <img class="case-card-thumb" src="assets/houseflip-after-exterior.jpg" alt="">
+      <h3>House Flip (Write-Up In Progress)</h3>
+      <p>Before, during, and after photos are up. Full write-up coming soon.</p>
     </a>
 
   </div>
+  </div>
+
+  <div class="tab-panel" id="tab-built">
+  <div class="case-grid">
+
+    <a class="case-card" href="builder-projects/hydralynx-prototype.html">
+      <h3>HydraLynx: Smart Planter, Working App Prototype</h3>
+      <p>Built a functioning Replit app prototype for a team venture, pitched to investors during a startup pre-accelerator.</p>
+    </a>
+
+    <a class="case-card" href="builder-projects/project-two.html">
+      <h3>[Project Two: TBD]</h3>
+      <p>[Fill in: a short one-line description of this project.]</p>
+    </a>
+
+    <a class="case-card" href="builder-projects/project-three.html">
+      <h3>[Project Three: TBD]</h3>
+      <p>[Fill in: a short one-line description of this project.]</p>
+    </a>
+
+  </div>
+  </div>
+
+  <script>
+    document.querySelectorAll('.tab-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var bar = btn.closest('.tab-bar');
+        bar.querySelectorAll('.tab-btn').forEach(function (b) {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+        document.getElementById('tab-case-studies').classList.remove('active');
+        document.getElementById('tab-built').classList.remove('active');
+        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+      });
+    });
+  </script>
 
   <h2>Background</h2>
-  <p>Ran my own landscaping business (College Bound Landscaping) through college — finance, client relations, crew management. Currently work part-time in my school's music department, which functions like a mini ops role: data tracking, incident response when equipment goes missing, and process redesign.</p>
+  <p>Ran my own landscaping business (College Bound Landscaping) through college: finance, client relations, crew management. Currently work part-time in my school's music department, which functions like a mini ops role, handling data tracking, incident response when equipment goes missing, and process redesign.</p>
+
 </div>
 
 <footer>Isaac Mitchell · isaacmitchellMN@outlook.com</footer>
