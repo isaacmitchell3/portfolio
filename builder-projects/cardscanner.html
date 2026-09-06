@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CardScanner | Isaac Mitchell</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<nav>
+  <a href="../index.html">Home</a>
+  <a href="../index.html#portfolio">Portfolio</a>
+  <a href="../resume.html">Resume</a>
+  <a href="https://www.linkedin.com/in/isaacmitchell1" target="_blank" rel="noopener">LinkedIn</a>
+  <a href="mailto:isaacmitchellmn@outlook.com">Contact</a>
+</nav>
+
+<div class="wrap">
+  <span class="tag">Personal Project · iOS App</span>
+  <h1>CardScanner</h1>
+  <p class="subtitle">An iOS app that scans a business card, or several at once, and turns each one into a ready-to-save contact, then finds that person on LinkedIn for you.</p>
+
+  <div class="carousel" data-carousel>
+    <div class="carousel-frame carousel-frame-tall">
+      <img class="carousel-slide active" src="../assets/cardscanner-capture.jpg" alt="Taking a photo of two business cards laid out on a table in CardScanner">
+      <img class="carousel-slide" src="../assets/cardscanner-scan.jpg" alt="CardScanner scan screen reading a business card">
+      <img class="carousel-slide" src="../assets/cardscanner-cards-found.jpg" alt="CardScanner screen showing two cards found and ready to save">
+      <img class="carousel-slide" src="../assets/cardscanner-review-contact.jpg" alt="CardScanner review contact screen with editable fields and a Search LinkedIn button">
+      <img class="carousel-slide" src="../assets/cardscanner-history.jpg" alt="CardScanner history screen showing saved and not-yet-saved contacts">
+    </div>
+    <div class="carousel-nav">
+      <button type="button" class="carousel-arrow carousel-prev" aria-label="Previous screenshot">&#8249;</button>
+      <span class="carousel-counter">1 / 5</span>
+      <button type="button" class="carousel-arrow carousel-next" aria-label="Next screenshot">&#8250;</button>
+    </div>
+  </div>
+  <p class="subtitle" style="font-size:0.8rem;text-align:center;">Screenshots use two of my own business cards so no one else's information is shown.</p>
+
+  <ul class="quick-facts">
+    <li>Built after a networking event where I wanted to add a lot of new contacts without typing in each person's information by hand.</li>
+    <li>Built natively in Xcode and Swift, with Claude Code writing the code from my prompts. It was also my first time integrating AI directly into an app through its own API key, rather than just using AI as a coding assistant.</li>
+    <li>Uses AI rather than hardcoded rules to read and sort the text on each card, since AI is better at judging context than a fixed set of rules would be.</li>
+    <li>Automatically catches duplicate scans and saves your progress, so you can snap pictures of a whole stack of cards and add them to Contacts at your own pace.</li>
+    <li>Currently a personal-use app, running on my own phone rather than distributed through the App Store.</li>
+  </ul>
+
+  <h2>The Problem</h2>
+  <p>I was at a networking event and came away with a stack of business cards. Adding all of those people to my contacts one at a time, typing out each name, company, phone number, and website, wasn't something I wanted to do by hand. I wanted to just take a picture of the card and have the rest handled for me.</p>
+  <p>I knew apps already existed that do this, but building my own was a small enough time commitment that it made more sense than paying for one or dealing with ads, especially when I could get exactly the features I wanted along the way.</p>
+
+  <h2>How It Works</h2>
+  <p>You take a picture of one business card, or several at once, and the app reads the text on each one and sorts it into the right fields: name, company, title, phone, email, website. I could have hardcoded a set of rules to parse that text myself, but an AI model is simply better at judging context, like telling a person's name apart from a business name, than a fixed set of rules would be. Once a card is parsed, you land on a review screen where every field is editable, so you can fix anything the scan got wrong or fill in something it missed before saving it to your phone's Contacts app.</p>
+
+  <h2>Building It With Claude Code</h2>
+  <p>This was built entirely by prompting Claude Code rather than writing the Swift myself, and it was also my first time integrating AI directly into an app through its own API key, rather than just using AI as a coding assistant. I'd describe what I wanted a feature to do, let Claude Code write it, and then use the app myself to find the next thing that needed fixing or adding.</p>
+
+  <h2>Iterating After Using It</h2>
+  <p>The early version of the app lost your progress if you closed it before adding every scanned card to Contacts. To fix that, I had it save each scanned card to a list, tagged as either added or not yet added, so you can take pictures of a whole stack of cards at an event and go back through adding them to Contacts whenever you actually have time, instead of being stuck doing it all in one sitting.</p>
+  <p>I also realized that scanning the same card twice, which is an easy mistake to make with a stack of cards, would create a duplicate contact. So I had it check new scans against what's already in the list and skip anything it recognizes as a repeat.</p>
+
+  <h2>Finding People on LinkedIn</h2>
+  <p>After an event, I'd go back through my new contacts and manually search for each person on LinkedIn. Since the app already had each person's first name, last name, and company, I added a feature that takes that information and pastes it directly into LinkedIn's search bar, so I can jump straight to trying to find the right profile instead of typing the same search in by hand every time.</p>
+
+  <a class="back" href="../index.html#portfolio">← Back to portfolio</a>
+</div>
+
+<script>
+  document.querySelectorAll('[data-carousel]').forEach(function (carousel) {
+    var slides = carousel.querySelectorAll('.carousel-slide');
+    var counter = carousel.querySelector('.carousel-counter');
+    var index = 0;
+
+    function show(newIndex) {
+      slides[index].classList.remove('active');
+      index = (newIndex + slides.length) % slides.length;
+      slides[index].classList.add('active');
+      counter.textContent = (index + 1) + ' / ' + slides.length;
+    }
+
+    carousel.querySelector('.carousel-prev').addEventListener('click', function () {
+      show(index - 1);
+    });
+    carousel.querySelector('.carousel-next').addEventListener('click', function () {
+      show(index + 1);
+    });
+  });
+</script>
+
+<footer>Isaac Mitchell · isaacmitchellmn@outlook.com</footer>
+
+</body>
+</html>

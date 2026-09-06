@@ -165,6 +165,10 @@ h2 {
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
+.case-card.no-thumb {
+  min-height: auto;
+}
+
 .case-card:hover {
   transform: scale(1.09);
   box-shadow: 0 16px 34px rgba(0,0,0,0.16);
@@ -884,8 +888,16 @@ footer {
   text-align: center;
 }
 
+.carousel-frame-tall {
+  height: 620px;
+}
+
 @media (max-width: 700px) {
   .carousel-frame {
     height: 320px;
+  }
+
+  .carousel-frame-tall {
+    height: 460px;
   }
 }
